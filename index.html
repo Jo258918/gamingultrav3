@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub Pro — 350+ Unblocked Games &amp; Apps</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg: #0b0e17;
+            --surface: #131826;
+            --surface2: #1a2035;
+            --accent: #6c5ce7;
+            --accent2: #00cec9;
+            --accent3: #fd79a8;
+            --text: #e4e6f0;
+            --text2: #8b90a5;
+            --radius: 12px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        html,
+        body {
+            height: 100%;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        a {
+            color: var(--accent2);
+            text-decoration: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        /* ===== LAYOUT ===== */
+        .app {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 72px;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 0;
+            gap: 8px;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+            z-index: 100;
+            transition: width var(--transition);
+        }
+        .sidebar.expanded {
+            width: 220px;
+            align-items: flex-start;
+            padding: 16px 12px;
+        }
+        .sidebar.expanded .nav-label {
+            display: inline;
+        }
+        .sidebar.expanded .nav-item {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 12px 16px;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 8px 0 20px 0;
+            cursor: pointer;
+        }
+        .sidebar.expanded .logo {
+            padding-left: 12px;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            color: var(--text2);
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            font-size: 14px;
+            gap: 12px;
+        }
+        .nav-item:hover {
+            background: var(--surface2);
+            color: var(--text);
+        }
+        .nav-item.active {
+            background: var(--accent);
+            color: #fff;
+        }
+        .nav-item .icon {
+            font-size: 22px;
+            flex-shrink: 0;
+            width: 24px;
+            text-align: center;
+        }
+        .nav-label {
+            display: none;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .sidebar-toggle {
+            margin-top: auto;
+            color: var(--text2);
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            transition: all var(--transition);
+            font-size: 18px;
+        }
+        .sidebar-toggle:hover {
+            background: var(--surface2);
+        }
+
+        /* ===== MAIN ===== */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--surface);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            gap: 16px;
+            flex-shrink: 0;
+            min-height: 64px;
+        }
+        .topbar h1 {
+            font-size: 18px;
+            font-weight: 600;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .topbar .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--surface2);
+            border-radius: 8px;
+            padding: 8px 16px;
+            gap: 8px;
+            width: 320px;
+            max-width: 100%;
+        }
+        .topbar .search-box input {
+            background: none;
+            border: none;
+            color: var(--text);
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+        .topbar .search-box input::placeholder {
+            color: var(--text2);
+        }
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== GAME GRID ===== */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 12px;
+        }
+        .game-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .game-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: var(--accent);
+        }
+        .game-card .thumb {
+            width: 100%;
+            height: 110px;
+            background: var(--surface2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+        }
+        .game-card .info {
+            padding: 10px 12px 12px;
+        }
+        .game-card .info h3 {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .game-card .info p {
+            font-size: 11px;
+            color: var(--text2);
+        }
+        .category-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+        .chip {
+            padding: 5px 14px;
+            border-radius: 20px;
+            background: var(--surface2);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all var(--transition);
+            border: 1px solid transparent;
+            color: var(--text2);
+        }
+        .chip:hover,
+        .chip.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* ===== GAME PLAYER OVERLAY ===== */
+        .game-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .game-overlay.open {
+            display: flex;
+        }
+        .game-overlay .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            font-size: 32px;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+        .game-overlay .close-btn:hover {
+            transform: scale(1.2);
+        }
+        .game-overlay .game-frame {
+            width: 90vw;
+            max-width: 1100px;
+            height: 80vh;
+            border: none;
+            border-radius: var(--radius);
+            background: #000;
+        }
+        .game-overlay .game-title-bar {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        /* ===== SOCIAL FEED ===== */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+        }
+        .social-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .social-card .s-header {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .social-card .s-header .s-icon {
+            font-size: 28px;
+        }
+        .social-card .s-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .social-card .s-body {
+            padding: 0;
+            height: 500px;
+        }
+        .social-card .s-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== CHAT TAB ===== */
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 140px);
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .chat-msg {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: msgIn 0.3s ease;
+        }
+        @keyframes msgIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .chat-msg.user {
+            align-self: flex-end;
+            background: var(--accent);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+        .chat-msg.bot {
+            align-self: flex-start;
+            background: var(--surface2);
+            color: var(--text);
+            border-bottom-left-radius: 4px;
+        }
+        .chat-msg.bot .thinking {
+            display: flex;
+            gap: 4px;
+            padding: 4px 0;
+        }
+        .chat-msg.bot .thinking span {
+            width: 8px;
+            height: 8px;
+            background: var(--accent2);
+            border-radius: 50%;
+            animation: bounce 1.2s infinite;
+        }
+        .chat-msg.bot .thinking span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .chat-msg.bot .thinking span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        @keyframes bounce {
+            0%,
+            80%,
+            100% {
+                transform: scale(0.6);
+                opacity: 0.4;
+            }
+            40% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .chat-input-bar {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        .chat-input-bar input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--surface2);
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: border var(--transition);
+        }
+        .chat-input-bar input:focus {
+            border-color: var(--accent);
+        }
+        .chat-input-bar button {
+            padding: 12px 24px;
+            border-radius: 24px;
+            border: none;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .chat-input-bar button:hover {
+            background: var(--accent2);
+            transform: scale(1.02);
+        }
+        .chat-model-select {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .chat-model-select button {
+            padding: 6px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--surface2);
+            color: var(--text2);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .chat-model-select button.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* ===== STEAM TAB ===== */
+        .steam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .steam-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all var(--transition);
+            text-align: center;
+        }
+        .steam-card:hover {
+            transform: translateY(-4px);
+            border-color: #1b2838;
+            box-shadow: 0 8px 24px rgba(27, 40, 56, 0.4);
+        }
+        .steam-card .steam-icon {
+            font-size: 48px;
+            margin-bottom: 8px;
+        }
+        .steam-card h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .steam-card p {
+            font-size: 12px;
+            color: var(--text2);
+            margin-bottom: 12px;
+        }
+        .steam-card a {
+            display: inline-block;
+            padding: 8px 20px;
+            background: #1b2838;
+            color: #66c0f4;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all var(--transition);
+        }
+        .steam-card a:hover {
+            background: #2a475e;
+            color: #fff;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 56px;
+            }
+            .sidebar.expanded {
+                width: 160px;
+            }
+            .topbar {
+                padding: 10px 12px;
+                flex-wrap: wrap;
+            }
+            .topbar .search-box {
+                width: 100%;
+                order: 3;
+            }
+            .content {
+                padding: 12px;
+            }
+            .game-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 8px;
+            }
+            .game-card .thumb {
+                height: 80px;
+                font-size: 28px;
+            }
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+            .game-overlay .game-frame {
+                width: 98vw;
+                height: 60vh;
+            }
+            .chat-container {
+                height: calc(100vh - 180px);
+            }
+        }
+    </style>
+
+
+    <div class="app">
+        <!-- ===== SIDEBAR ===== -->
+        <nav class="sidebar" id="sidebar">
+            <div class="logo" onclick="switchTab('games')">GH</div>
+
+            <div class="nav-item active" data-tab="games" onclick="switchTab('games')">
+                <span class="icon">🎮</span>
+                <span class="nav-label">Games</span>
+            </div>
+            <div class="nav-item" data-tab="steam" onclick="switchTab('steam')">
+                <span class="icon">🟦</span>
+                <span class="nav-label">Steam</span>
+            </div>
+            <div class="nav-item" data-tab="social" onclick="switchTab('social')">
+                <span class="icon">🌐</span>
+                <span class="nav-label">Social</span>
+            </div>
+            <div class="nav-item" data-tab="chat" onclick="switchTab('chat')">
+                <span class="icon">🤖</span>
+                <span class="nav-label">AI Chat</span>
+            </div>
+
+            <div class="sidebar-toggle" onclick="toggleSidebar()" title="Toggle sidebar">☰</div>
+        </nav>
+
+        <!-- ===== MAIN ===== -->
+        <div class="main">
+            <div class="topbar">
+                <h1 id="pageTitle">🎮 350+ Unblocked Games</h1>
+                <div class="search-box" id="searchBox">
+                    <span>🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search 350+ games..." oninput="filterGames()">
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- ===== GAMES TAB ===== -->
+                <div class="tab-content active" id="tab-games">
+                    <div class="category-chips" id="categoryChips"></div>
+                    <div class="game-grid" id="gameGrid"></div>
+                </div>
+
+                <!-- ===== STEAM TAB ===== -->
+                <div class="tab-content" id="tab-steam">
+                    <h2 style="margin-bottom:16px;">🔥 Popular Steam Apps &amp; Games</h2>
+                    <div class="steam-grid" id="steamGrid"></div>
+                </div>
+
+                <!-- ===== SOCIAL TAB ===== -->
+                <div class="tab-content" id="tab-social">
+                    <div class="social-grid">
+                        <div class="social-card">
+                            <div class="s-header">
+                                <span class="s-icon">▶️</span>
+                                <h2>YouTube</h2>
+                            </div>
+                            <div class="s-body">
+                                <iframe src="https://www.youtube.com/embed?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf&amp;autoplay=0&amp;mute=1" allowfullscreen=""></iframe>
+                            </div>
+                        </div>
+                        <div class="social-card">
+                            <div class="s-header">
+                                <span class="s-icon">🎵</span>
+                                <h2>TikTok</h2>
+                            </div>
+                            <div class="s-body">
+                                <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@tiktok" data-video-id="" style="max-width:100%;min-width:325px;height:100%;">
+                                    <section>
+                                        <a target="_blank" href="https://www.tiktok.com/@tiktok">@tiktok</a>
+                                    </section>
+                                </blockquote>
+                                <script async="" src="https://www.tiktok.com/embed.js"></script>
+                            </div>
+                        </div>
+                        <div class="social-card">
+                            <div class="s-header">
+                                <span class="s-icon">📸</span>
+                                <h2>Instagram</h2>
+                            </div>
+                            <div class="s-body">
+                                <iframe src="https://www.instagram.com/p/C9FqKMyRqL_/embed/" allowfullscreen=""></iframe>
+                            </div>
+                        </div>
+                        <div class="social-card">
+                            <div class="s-header">
+                                <span class="s-icon">💬</span>
+                                <h2>ChatGPT Web</h2>
+                            </div>
+                            <div class="s-body">
+                                <iframe src="https://chat.openai.com/" allowfullscreen=""></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CHAT TAB ===== -->
+                <div class="tab-content" id="tab-chat">
+                    <div class="chat-container">
+                        <div class="chat-model-select">
+                            <button class="active" data-model="gpt" onclick="selectChatModel('gpt',this)">🧠 GPT-4</button>
+                            <button data-model="claude" onclick="selectChatModel('claude',this)">🟣 Claude</button>
+                            <button data-model="gemini" onclick="selectChatModel('gemini',this)">🔵 Gemini</button>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-msg bot">
+                                👋 Hey! I'm your AI assistant. Ask me anything — game tips, homework, or just chat!
+                            </div>
+                        </div>
+                        <div class="chat-input-bar">
+                            <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendChat()">
+                            <button onclick="sendChat()">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== GAME OVERLAY ===== -->
+    <div class="game-overlay" id="gameOverlay">
+        <button class="close-btn" onclick="closeGame()">✕</button>
+        <div class="game-title-bar" id="gameTitle">Now Playing</div>
+        <iframe class="game-frame" id="gameFrame" allowfullscreen="" allow="autoplay; fullscreen; gamepad" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </div>
+
+    <script>
+        // ===== UNBLOCKED GAMES DATABASE — 350+ GAMES =====
+        const UNBLOCKED_CDN = 'https://hfmanor.com';
+        const GZ = 'https://gamezipper.com';
+        const PP = 'https://playpager.com/embed';
+
+        const GAMES = [
+            // ====== CDN UNBLOCKED GAMES (hfmanor.com) ======
+            { id: 'retro-bowl', name: 'Retro Bowl', emoji: '🏈', cat: 'Sports', src: `${UNBLOCKED_CDN}/retro-bowl` },
+            { id: 'subway-surfers', name: 'Subway Surfers', emoji: '🏃', cat: 'Arcade', src: `${UNBLOCKED_CDN}/subway-surfers` },
+            { id: 'basketball-stars', name: 'Basketball Stars', emoji: '🏀', cat: 'Sports', src: `${UNBLOCKED_CDN}/basketball-stars` },
+            { id: 'basket-random', name: 'Basket Random', emoji: '🏀', cat: 'Sports', src: `${UNBLOCKED_CDN}/basket-random` },
+            { id: 'stickman-hook', name: 'Stickman Hook', emoji: '🪝', cat: 'Arcade', src: `${UNBLOCKED_CDN}/stickman-hook` },
+            { id: 'smash-karts', name: 'Smash Karts', emoji: '🏎️', cat: 'Racing', src: `${UNBLOCKED_CDN}/smash-karts` },
+            { id: 'cookie-clicker', name: 'Cookie Clicker', emoji: '🍪', cat: 'Idle', src: `${UNBLOCKED_CDN}/cookie-clicker` },
+            { id: 'flappy-bird', name: 'Flappy Bird', emoji: '🐦', cat: 'Arcade', src: `${UNBLOCKED_CDN}/flappy-bird` },
+            { id: 'slope', name: 'Slope', emoji: '🏔️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/slope` },
+            { id: 'tunnel-rush', name: 'Tunnel Rush', emoji: '🌀', cat: 'Arcade', src: `${UNBLOCKED_CDN}/tunnel-rush` },
+            { id: 'run-3', name: 'Run 3', emoji: '🏃', cat: 'Arcade', src: `${UNBLOCKED_CDN}/run-3` },
+            { id: '1v1-lol', name: '1v1.LOL', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/1v1-lol` },
+            { id: 'shell-shockers', name: 'Shell Shockers', emoji: '🥚', cat: 'Action', src: `${UNBLOCKED_CDN}/shell-shockers` },
+            { id: 'eggy-car', name: 'Eggy Car', emoji: '🥚', cat: 'Racing', src: `${UNBLOCKED_CDN}/eggy-car` },
+            { id: 'drift-boss', name: 'Drift Boss', emoji: '🚗', cat: 'Racing', src: `${UNBLOCKED_CDN}/drift-boss` },
+            { id: 'crossy-road', name: 'Crossy Road', emoji: '🐔', cat: 'Arcade', src: `${UNBLOCKED_CDN}/crossy-road` },
+            { id: 'jetpack-joyride', name: 'Jetpack Joyride', emoji: '🚀', cat: 'Arcade', src: `${UNBLOCKED_CDN}/jetpack-joyride` },
+            { id: 'happy-wheels', name: 'Happy Wheels', emoji: '🛴', cat: 'Racing', src: `${UNBLOCKED_CDN}/happy-wheels` },
+            { id: 'boxing-random', name: 'Boxing Random', emoji: '🥊', cat: 'Sports', src: `${UNBLOCKED_CDN}/boxing-random` },
+            { id: 'soccer-random', name: 'Soccer Random', emoji: '⚽', cat: 'Sports', src: `${UNBLOCKED_CDN}/soccer-random` },
+            { id: 'jelly-truck', name: 'Jelly Truck', emoji: '🛻', cat: 'Racing', src: `${UNBLOCKED_CDN}/jelly-truck` },
+            { id: 'basketball-legends', name: 'Basketball Legends', emoji: '🏀', cat: 'Sports', src: `${UNBLOCKED_CDN}/basketball-legends` },
+            { id: 'soccer-skills', name: 'Euro Soccer Skills', emoji: '⚽', cat: 'Sports', src: `${UNBLOCKED_CDN}/euro-soccer-skills` },
+            { id: 'moto-x3m', name: 'Moto X3M', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/moto-x3m` },
+            { id: 'moto-x3m-2', name: 'Moto X3M 2', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/moto-x3m-2` },
+            { id: 'moto-x3m-3', name: 'Moto X3M 3', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/moto-x3m-3` },
+            { id: 'moto-x3m-4', name: 'Moto X3M 4', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/moto-x3m-4` },
+            { id: 'moto-x3m-5', name: 'Moto X3M 5', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/moto-x3m-5` },
+            { id: 'moto-x3m-6', name: 'Moto X3M 6', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/moto-x3m-6` },
+            { id: 'iron-snout', name: 'Iron Snout', emoji: '🐷', cat: 'Action', src: `${UNBLOCKED_CDN}/iron-snout` },
+            { id: 'iron-snout-2', name: 'Iron Snout 2', emoji: '🐷', cat: 'Action', src: `${UNBLOCKED_CDN}/iron-snout-2` },
+            { id: 'rooftop-snipers', name: 'Rooftop Snipers', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/rooftop-snipers` },
+            { id: 'rooftop-snipers-2', name: 'Rooftop Snipers 2', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/rooftop-snipers-2` },
+            { id: 'getaway-shootout', name: 'Getaway Shootout', emoji: '🚗', cat: 'Action', src: `${UNBLOCKED_CDN}/getaway-shootout` },
+            { id: 'stick-merge', name: 'Stick Merge', emoji: '🪵', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/stick-merge` },
+            { id: 'paper-io-2', name: 'Paper.io 2', emoji: '📄', cat: 'Arcade', src: `${UNBLOCKED_CDN}/paper-io-2` },
+            { id: 'hole-io', name: 'Hole.io', emoji: '🕳️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/hole-io` },
+            { id: 'snake-io', name: 'Snake.io', emoji: '🐍', cat: 'Arcade', src: `${UNBLOCKED_CDN}/snake-io` },
+            { id: 'wormate-io', name: 'Wormate.io', emoji: '🪱', cat: 'Arcade', src: `${UNBLOCKED_CDN}/wormate-io` },
+            { id: 'venge-io', name: 'Venge.io', emoji: '⚔️', cat: 'Action', src: `${UNBLOCKED_CDN}/venge-io` },
+            { id: 'zombs-royale', name: 'Zombs Royale', emoji: '🧟', cat: 'Action', src: `${UNBLOCKED_CDN}/zombs-royale` },
+            { id: 'surviv-io', name: 'Surviv.io', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/surviv-io` },
+            { id: 'yohoho-io', name: 'Yohoho.io', emoji: '🏴‍☠️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/yohoho-io` },
+            { id: 'battle-io', name: 'Battle.io', emoji: '⚔️', cat: 'Action', src: `${UNBLOCKED_CDN}/battle-io` },
+            { id: 'krunker-io', name: 'Krunker.io', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/krunker-io` },
+            { id: 'venge-2', name: 'Venge 2', emoji: '⚔️', cat: 'Action', src: `${UNBLOCKED_CDN}/venge-2` },
+            { id: 'blockpost', name: 'Blockpost', emoji: '🧱', cat: 'Action', src: `${UNBLOCKED_CDN}/blockpost` },
+            { id: 'madalin-stunt-cars', name: 'Madalin Stunt Cars', emoji: '🚗', cat: 'Racing', src: `${UNBLOCKED_CDN}/madalin-stunt-cars` },
+            { id: 'madalin-stunt-cars-2', name: 'Madalin Stunt Cars 2', emoji: '🏎️', cat: 'Racing', src: `${UNBLOCKED_CDN}/madalin-stunt-cars-2` },
+            { id: 'madalin-stunt-cars-3', name: 'Madalin Stunt Cars 3', emoji: '🏎️', cat: 'Racing', src: `${UNBLOCKED_CDN}/madalin-stunt-cars-3` },
+            { id: 'dreadhead-parkout', name: 'Dreadhead Parkout', emoji: '🚗', cat: 'Racing', src: `${UNBLOCKED_CDN}/dreadhead-parkout` },
+            { id: 'route-digger', name: 'Route Digger', emoji: '🚜', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/route-digger` },
+            { id: 'happy-glass', name: 'Happy Glass', emoji: '🥛', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/happy-glass` },
+            { id: 'happy-glass-2', name: 'Happy Glass 2', emoji: '🥛', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/happy-glass-2` },
+            { id: 'spill-it', name: 'Spill It', emoji: '💧', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/spill-it` },
+            { id: 'water-sort', name: 'Water Sort', emoji: '🧪', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/water-sort` },
+            { id: 'ball-sort', name: 'Ball Sort', emoji: '🔴', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/ball-sort` },
+            { id: 'dune', name: 'Dune', emoji: '🏜️', cat: 'Strategy', src: `${UNBLOCKED_CDN}/dune` },
+            { id: 'game-inside', name: 'Game Inside', emoji: '🕹️', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/game-inside` },
+            { id: 'geodash', name: 'Geometry Dash', emoji: '🔺', cat: 'Arcade', src: `${UNBLOCKED_CDN}/geodash` },
+            { id: 'geodash-lite', name: 'Geometry Dash Lite', emoji: '🔺', cat: 'Arcade', src: `${UNBLOCKED_CDN}/geodash-lite` },
+            { id: 'geoneon', name: 'Geometry Neon Dash', emoji: '🌈', cat: 'Arcade', src: `${UNBLOCKED_CDN}/geoneon` },
+            { id: 'geojump', name: 'Geo Jump', emoji: '🔺', cat: 'Arcade', src: `${UNBLOCKED_CDN}/geojump` },
+            { id: 'osu', name: 'Osu!', emoji: '🎵', cat: 'Arcade', src: `${UNBLOCKED_CDN}/osu` },
+            { id: 'veloce', name: 'Veloce', emoji: '🏎️', cat: 'Racing', src: `${UNBLOCKED_CDN}/veloce` },
+            { id: 'superfowlst', name: 'Super Fowlst', emoji: '🐔', cat: 'Arcade', src: `${UNBLOCKED_CDN}/superfowlst` },
+            { id: 'poom', name: 'Poom', emoji: '👻', cat: 'Arcade', src: `${UNBLOCKED_CDN}/poom` },
+            { id: 'idle-dice', name: 'Idle Dice', emoji: '🎲', cat: 'Idle', src: `${UNBLOCKED_CDN}/idle-dice` },
+            { id: 'shuttle-deck', name: 'Shuttle Deck', emoji: '🚀', cat: 'Strategy', src: `${UNBLOCKED_CDN}/shuttle-deck` },
+            { id: '1v1-space', name: '1v1 Space', emoji: '🚀', cat: 'Action', src: `${UNBLOCKED_CDN}/1v1-space` },
+            { id: 'angel-under', name: 'Angel Under', emoji: '👼', cat: 'Arcade', src: `${UNBLOCKED_CDN}/angel-under` },
+            { id: 'doge-miner', name: 'Doge Miner', emoji: '🐕', cat: 'Idle', src: `${UNBLOCKED_CDN}/doge-miner` },
+            { id: 'achievement-unlocked', name: 'Achievement Unlocked', emoji: '🏆', cat: 'Idle', src: `${UNBLOCKED_CDN}/achievement-unlocked` },
+            { id: 'ltf-idle', name: 'LTF Idle', emoji: '🔄', cat: 'Idle', src: `${UNBLOCKED_CDN}/ltf-idle` },
+            { id: 'ice-age-baby', name: 'Ice Age Baby', emoji: '🧊', cat: 'Arcade', src: `${UNBLOCKED_CDN}/ice-age-baby` },
+            { id: 'sand-game', name: 'Sand Game', emoji: '🏖️', cat: 'Casual', src: `${UNBLOCKED_CDN}/sand-game` },
+            { id: 'scooperia', name: 'Scooperia', emoji: '🍦', cat: 'Simulation', src: `${UNBLOCKED_CDN}/scooperia` },
+
+            // ====== MORE CDN UNBLOCKED GAMES ======
+            { id: '2048-cdn', name: '2048', emoji: '🌌', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/2048` },
+            { id: 'pacman-cdn', name: 'Pac-Man', emoji: '👻', cat: 'Arcade', src: `${UNBLOCKED_CDN}/pacman` },
+            { id: 'tetris-cdn', name: 'Tetris', emoji: '🔷', cat: 'Arcade', src: `${UNBLOCKED_CDN}/tetris` },
+            { id: 'snake-cdn', name: 'Snake', emoji: '🐍', cat: 'Arcade', src: `${UNBLOCKED_CDN}/snake` },
+            { id: 'solitaire-cdn', name: 'Solitaire', emoji: '🃏', cat: 'Card', src: `${UNBLOCKED_CDN}/solitaire` },
+            { id: 'minesweeper-cdn', name: 'Minesweeper', emoji: '💣', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/minesweeper` },
+            { id: 'chess-cdn', name: 'Chess', emoji: '♟️', cat: 'Strategy', src: `${UNBLOCKED_CDN}/chess` },
+            { id: 'checkers-cdn', name: 'Checkers', emoji: '⬛', cat: 'Strategy', src: `${UNBLOCKED_CDN}/checkers` },
+            { id: 'sudoku-cdn', name: 'Sudoku', emoji: '🔢', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/sudoku` },
+            { id: 'wordle-cdn', name: 'Wordle', emoji: '📖', cat: 'Word', src: `${UNBLOCKED_CDN}/wordle` },
+            { id: 'tictactoe-cdn', name: 'Tic Tac Toe', emoji: '❌', cat: 'Strategy', src: `${UNBLOCKED_CDN}/tic-tac-toe` },
+            { id: 'connect4-cdn', name: 'Connect 4', emoji: '🟡', cat: 'Strategy', src: `${UNBLOCKED_CDN}/connect-4` },
+            { id: 'hangman-cdn', name: 'Hangman', emoji: '💀', cat: 'Word', src: `${UNBLOCKED_CDN}/hangman` },
+            { id: 'pong-cdn', name: 'Pong', emoji: '🏓', cat: 'Arcade', src: `${UNBLOCKED_CDN}/pong` },
+            { id: 'breakout-cdn', name: 'Breakout', emoji: '🧱', cat: 'Arcade', src: `${UNBLOCKED_CDN}/breakout` },
+            { id: 'space-invaders-cdn', name: 'Space Invaders', emoji: '👾', cat: 'Arcade', src: `${UNBLOCKED_CDN}/space-invaders` },
+            { id: 'frogger-cdn', name: 'Frogger', emoji: '🐸', cat: 'Arcade', src: `${UNBLOCKED_CDN}/frogger` },
+            { id: 'galaga-cdn', name: 'Galaga', emoji: '🚀', cat: 'Arcade', src: `${UNBLOCKED_CDN}/galaga` },
+            { id: 'bubble-shooter-cdn', name: 'Bubble Shooter', emoji: '🫧', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/bubble-shooter` },
+            { id: 'mahjong-cdn', name: 'Mahjong', emoji: '🀄', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/mahjong` },
+            { id: 'bejeweled-cdn', name: 'Bejeweled', emoji: '💎', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/bejeweled` },
+            { id: 'candy-crush-cdn', name: 'Candy Crush', emoji: '🍬', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/candy-crush` },
+            { id: 'zuma-cdn', name: 'Zuma', emoji: '🐸', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/zuma` },
+            { id: 'angry-birds-cdn', name: 'Angry Birds', emoji: '🐦', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/angry-birds` },
+            { id: 'cut-rope-cdn', name: 'Cut the Rope', emoji: '🪢', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/cut-rope` },
+            { id: 'temple-run-cdn', name: 'Temple Run', emoji: '🏛️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/temple-run` },
+            { id: 'fruit-ninja-cdn', name: 'Fruit Ninja', emoji: '🍉', cat: 'Arcade', src: `${UNBLOCKED_CDN}/fruit-ninja` },
+            { id: 'plants-vs-zombies-cdn', name: 'Plants vs Zombies', emoji: '🌻', cat: 'Strategy', src: `${UNBLOCKED_CDN}/plants-vs-zombies` },
+            { id: 'bloons-cdn', name: 'Bloons TD', emoji: '🎈', cat: 'Strategy', src: `${UNBLOCKED_CDN}/bloons-td` },
+            { id: 'age-war-cdn', name: 'Age of War', emoji: '🏰', cat: 'Strategy', src: `${UNBLOCKED_CDN}/age-of-war` },
+            { id: 'stick-war-cdn', name: 'Stick War', emoji: '⚔️', cat: 'Strategy', src: `${UNBLOCKED_CDN}/stick-war` },
+            { id: 'learn-fly-cdn', name: 'Learn to Fly', emoji: '🐧', cat: 'Arcade', src: `${UNBLOCKED_CDN}/learn-to-fly` },
+            { id: 'learn-fly-2-cdn', name: 'Learn to Fly 2', emoji: '🐧', cat: 'Arcade', src: `${UNBLOCKED_CDN}/learn-to-fly-2` },
+            { id: 'raft-wars-cdn', name: 'Raft Wars', emoji: '🛶', cat: 'Strategy', src: `${UNBLOCKED_CDN}/raft-wars` },
+            { id: 'boxing-physics', name: 'Boxing Physics', emoji: '🥊', cat: 'Sports', src: `${UNBLOCKED_CDN}/boxing-physics` },
+            { id: 'gun-mayhem', name: 'Gun Mayhem', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/gun-mayhem` },
+            { id: 'gun-mayhem-2', name: 'Gun Mayhem 2', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/gun-mayhem-2` },
+            { id: 'run-2', name: 'Run 2', emoji: '🏃', cat: 'Arcade', src: `${UNBLOCKED_CDN}/run-2` },
+            { id: 'vex-3', name: 'Vex 3', emoji: '🤸', cat: 'Arcade', src: `${UNBLOCKED_CDN}/vex-3` },
+            { id: 'vex-4', name: 'Vex 4', emoji: '🤸', cat: 'Arcade', src: `${UNBLOCKED_CDN}/vex-4` },
+            { id: 'vex-5', name: 'Vex 5', emoji: '🤸', cat: 'Arcade', src: `${UNBLOCKED_CDN}/vex-5` },
+            { id: 'vex-6', name: 'Vex 6', emoji: '🤸', cat: 'Arcade', src: `${UNBLOCKED_CDN}/vex-6` },
+            { id: 'vex-7', name: 'Vex 7', emoji: '🤸', cat: 'Arcade', src: `${UNBLOCKED_CDN}/vex-7` },
+            { id: 'fireboy-watergirl', name: 'Fireboy & Watergirl', emoji: '🔥', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/fireboy-watergirl` },
+            { id: 'fireboy-watergirl-2', name: 'Fireboy & Watergirl 2', emoji: '💧', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/fireboy-watergirl-2` },
+            { id: 'fireboy-watergirl-3', name: 'Fireboy & Watergirl 3', emoji: '🔥', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/fireboy-watergirl-3` },
+            { id: 'fireboy-watergirl-4', name: 'Fireboy & Watergirl 4', emoji: '💧', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/fireboy-watergirl-4` },
+            { id: 'fireboy-watergirl-5', name: 'Fireboy & Watergirl 5', emoji: '🔥', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/fireboy-watergirl-5` },
+            { id: 'fireboy-watergirl-6', name: 'Fireboy & Watergirl 6', emoji: '💧', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/fireboy-watergirl-6` },
+            { id: 'world-hardest-game', name: 'World\'s Hardest Game', emoji: '🔴', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/worlds-hardest-game` },
+            { id: 'world-hardest-game-2', name: 'World\'s Hardest Game 2', emoji: '🔵', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/worlds-hardest-game-2` },
+            { id: 'world-hardest-game-3', name: 'World\'s Hardest Game 3', emoji: '🟡', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/worlds-hardest-game-3` },
+            { id: 'doodle-jump-cdn', name: 'Doodle Jump', emoji: '✏️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/doodle-jump` },
+            { id: 'talking-tom', name: 'Talking Tom', emoji: '🐱', cat: 'Casual', src: `${UNBLOCKED_CDN}/talking-tom` },
+            { id: 'talking-angel', name: 'Talking Angela', emoji: '🐱', cat: 'Casual', src: `${UNBLOCKED_CDN}/talking-angel` },
+            { id: 'my-talking-tom', name: 'My Talking Tom', emoji: '🐱', cat: 'Simulation', src: `${UNBLOCKED_CDN}/my-talking-tom` },
+            { id: 'baldis-basics', name: 'Baldi\'s Basics', emoji: '📏', cat: 'Horror', src: `${UNBLOCKED_CDN}/baldis-basics` },
+            { id: 'fnaf-1', name: 'FNAF 1', emoji: '🧸', cat: 'Horror', src: `${UNBLOCKED_CDN}/fnaf-1` },
+            { id: 'fnaf-2', name: 'FNAF 2', emoji: '🧸', cat: 'Horror', src: `${UNBLOCKED_CDN}/fnaf-2` },
+            { id: 'fnaf-3', name: 'FNAF 3', emoji: '🧸', cat: 'Horror', src: `${UNBLOCKED_CDN}/fnaf-3` },
+            { id: 'fnaf-4', name: 'FNAF 4', emoji: '🧸', cat: 'Horror', src: `${UNBLOCKED_CDN}/fnaf-4` },
+            { id: 'granny', name: 'Granny', emoji: '👵', cat: 'Horror', src: `${UNBLOCKED_CDN}/granny` },
+            { id: 'among-us-cdn', name: 'Among Us', emoji: '🚀', cat: 'Strategy', src: `${UNBLOCKED_CDN}/among-us` },
+            { id: 'fall-guys-cdn', name: 'Fall Guys', emoji: '🫘', cat: 'Arcade', src: `${UNBLOCKED_CDN}/fall-guys` },
+            { id: 'clash-royale-cdn', name: 'Clash Royale', emoji: '👑', cat: 'Strategy', src: `${UNBLOCKED_CDN}/clash-royale` },
+            { id: 'brawl-stars-cdn', name: 'Brawl Stars', emoji: '⭐', cat: 'Action', src: `${UNBLOCKED_CDN}/brawl-stars` },
+            { id: 'pixel-gun', name: 'Pixel Gun 3D', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/pixel-gun-3d` },
+            { id: 'last-stand', name: 'Last Stand', emoji: '🛡️', cat: 'Strategy', src: `${UNBLOCKED_CDN}/last-stand` },
+            { id: 'tower-defense-cdn', name: 'Tower Defense', emoji: '🗼', cat: 'Strategy', src: `${UNBLOCKED_CDN}/tower-defense` },
+            { id: 'kingdom-rush-cdn', name: 'Kingdom Rush', emoji: '🏰', cat: 'Strategy', src: `${UNBLOCKED_CDN}/kingdom-rush` },
+            { id: 'sausage-flip', name: 'Sausage Flip', emoji: '🌭', cat: 'Arcade', src: `${UNBLOCKED_CDN}/sausage-flip` },
+            { id: 'bottle-flip', name: 'Bottle Flip', emoji: '🍾', cat: 'Arcade', src: `${UNBLOCKED_CDN}/bottle-flip` },
+            { id: 'ragdoll-achievements', name: 'Ragdoll Achievements', emoji: '🎯', cat: 'Arcade', src: `${UNBLOCKED_CDN}/ragdoll-achievements` },
+            { id: 'stack-cdn', name: 'Stack', emoji: '📦', cat: 'Arcade', src: `${UNBLOCKED_CDN}/stack` },
+            { id: 'piano-tiles-cdn', name: 'Piano Tiles', emoji: '🎹', cat: 'Arcade', src: `${UNBLOCKED_CDN}/piano-tiles` },
+            { id: 'color-switch-cdn', name: 'Color Switch', emoji: '🎨', cat: 'Arcade', src: `${UNBLOCKED_CDN}/color-switch` },
+            { id: 'geometry-dash-cdn', name: 'Geometry Dash 2', emoji: '🔺', cat: 'Arcade', src: `${UNBLOCKED_CDN}/geometry-dash` },
+            { id: 'jump-jump', name: 'Jump Jump', emoji: '🦘', cat: 'Arcade', src: `${UNBLOCKED_CDN}/jump-jump` },
+            { id: 'flappy-3d', name: 'Flappy Bird 3D', emoji: '🐦', cat: 'Arcade', src: `${UNBLOCKED_CDN}/flappy-bird-3d` },
+            { id: 'gravity-guy', name: 'Gravity Guy', emoji: '👨‍🚀', cat: 'Arcade', src: `${UNBLOCKED_CDN}/gravity-guy` },
+            { id: 'canabalt', name: 'Canabalt', emoji: '🏃', cat: 'Arcade', src: `${UNBLOCKED_CDN}/canabalt` },
+            { id: 'super-hexagon', name: 'Super Hexagon', emoji: '⬡', cat: 'Arcade', src: `${UNBLOCKED_CDN}/super-hexagon` },
+            { id: 'vvvvvv', name: 'VVVVVV', emoji: '▶️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/vvvvvv` },
+            { id: 'n-game', name: 'N Game', emoji: '🔵', cat: 'Arcade', src: `${UNBLOCKED_CDN}/n-game` },
+            { id: 'the-factory', name: 'The Factory', emoji: '🏭', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/the-factory` },
+            { id: 'little-alchemy', name: 'Little Alchemy', emoji: '⚗️', cat: 'Casual', src: `${UNBLOCKED_CDN}/little-alchemy` },
+            { id: 'little-alchemy-2', name: 'Little Alchemy 2', emoji: '⚗️', cat: 'Casual', src: `${UNBLOCKED_CDN}/little-alchemy-2` },
+            { id: 'agar-io', name: 'Agar.io', emoji: '🟠', cat: 'Arcade', src: `${UNBLOCKED_CDN}/agar-io` },
+            { id: 'slither-io', name: 'Slither.io', emoji: '🐍', cat: 'Arcade', src: `${UNBLOCKED_CDN}/slither-io` },
+            { id: 'diep-io', name: 'Diep.io', emoji: '🔴', cat: 'Action', src: `${UNBLOCKED_CDN}/diep-io` },
+            { id: 'wings-io', name: 'Wings.io', emoji: '🛩️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/wings-io` },
+            { id: 'starve-io', name: 'Starve.io', emoji: '🌲', cat: 'Survival', src: `${UNBLOCKED_CDN}/starve-io` },
+            { id: 'mope-io', name: 'Mope.io', emoji: '🦌', cat: 'Arcade', src: `${UNBLOCKED_CDN}/mope-io` },
+            { id: 'deeeep-io', name: 'Deeeep.io', emoji: '🐟', cat: 'Arcade', src: `${UNBLOCKED_CDN}/deeeep-io` },
+            { id: 'evolve-io', name: 'Evolve.io', emoji: '🧬', cat: 'Arcade', src: `${UNBLOCKED_CDN}/evolve-io` },
+            { id: 'vertix-io', name: 'Vertix.io', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/vertix-io` },
+            { id: 'g-switch', name: 'G Switch', emoji: '🔄', cat: 'Arcade', src: `${UNBLOCKED_CDN}/g-switch` },
+            { id: 'g-switch-2', name: 'G Switch 2', emoji: '🔄', cat: 'Arcade', src: `${UNBLOCKED_CDN}/g-switch-2` },
+            { id: 'g-switch-3', name: 'G Switch 3', emoji: '🔄', cat: 'Arcade', src: `${UNBLOCKED_CDN}/g-switch-3` },
+            { id: 'g-switch-4', name: 'G Switch 4', emoji: '🔄', cat: 'Arcade', src: `${UNBLOCKED_CDN}/g-switch-4` },
+
+            // ====== GAMEZIPPER GAMES ======
+            { id: 'snake-gz', name: 'Snake', emoji: '🐍', cat: 'Arcade', src: `${GZ}/snake/` },
+            { id: 'flappy-wings-gz', name: 'Flappy Wings', emoji: '🐦', cat: 'Arcade', src: `${GZ}/flappy-wings/` },
+            { id: 'brick-breaker-gz', name: 'Brick Breaker', emoji: '🧱', cat: 'Arcade', src: `${GZ}/brick-breaker/` },
+            { id: '2048-gz', name: '2048 Galaxy', emoji: '🌌', cat: 'Puzzle', src: `${GZ}/2048/` },
+            { id: 'tetris-gz', name: 'Tetris', emoji: '🔷', cat: 'Arcade', src: `${GZ}/tetris/` },
+            { id: 'pong-gz', name: 'Pong', emoji: '🏓', cat: 'Arcade', src: `${GZ}/pong/` },
+            { id: 'slope-gz', name: 'Slope Run', emoji: '🏔️', cat: 'Arcade', src: `${GZ}/slope/` },
+            { id: 'bounce-bot-gz', name: 'Bounce Bot', emoji: '🤖', cat: 'Arcade', src: `${GZ}/bounce-bot/` },
+            { id: 'phantom-blade-gz', name: 'Phantom Blade', emoji: '⚔️', cat: 'Action', src: `${GZ}/phantom-blade/` },
+            { id: 'abyss-chef-gz', name: 'Abyss Chef', emoji: '👨‍🍳', cat: 'Simulation', src: `${GZ}/abyss-chef/` },
+            { id: 'cloud-sheep-gz', name: 'Cloud Sheep', emoji: '☁️', cat: 'Casual', src: `${GZ}/cloud-sheep/` },
+            { id: 'boxrob-gz', name: 'BoxRob', emoji: '📦', cat: 'Puzzle', src: `${GZ}/boxrob/` },
+            { id: 'glyph-quest-gz', name: 'Glyph Quest', emoji: '🔣', cat: 'Puzzle', src: `${GZ}/glyph-quest/` },
+            { id: 'bolt-jam-gz', name: 'Bolt Jam 3D', emoji: '🔩', cat: 'Puzzle', src: `${GZ}/bolt-jam-3d/` },
+            { id: 'memory-match-gz', name: 'Memory Match', emoji: '🃏', cat: 'Puzzle', src: `${GZ}/memory-match/` },
+            { id: 'cookie-clicker-gz', name: 'Cookie Clicker', emoji: '🍪', cat: 'Idle', src: `${GZ}/cookie-clicker/` },
+            { id: 'minesweeper-gz', name: 'Minesweeper', emoji: '💣', cat: 'Puzzle', src: `${GZ}/minesweeper/` },
+            { id: 'word-search-gz', name: 'Word Search', emoji: '🔍', cat: 'Word', src: `${GZ}/word-search/` },
+            { id: 'crossword-gz', name: 'Crossword', emoji: '📝', cat: 'Word', src: `${GZ}/crossword/` },
+            { id: 'magic-sort-gz', name: 'Magic Sort', emoji: '🧪', cat: 'Puzzle', src: `${GZ}/magic-sort/` },
+            { id: 'fill-fridge', name: 'Fill The Fridge', emoji: '🧊', cat: 'Puzzle', src: `${GZ}/fill-fridge/` },
+            { id: 'marble-run-gz', name: 'Marble Run', emoji: '🔮', cat: 'Puzzle', src: `${GZ}/marble-run/` },
+            { id: 'pull-the-pin', name: 'Pull the Pin', emoji: '📍', cat: 'Puzzle', src: `${GZ}/pull-the-pin/` },
+            { id: 'soliten', name: 'SoliTen', emoji: '🃏', cat: 'Card', src: `${GZ}/soliten/` },
+            { id: 'screw-jam', name: 'Screw Jam', emoji: '🔧', cat: 'Puzzle', src: `${GZ}/screw-jam/` },
+            { id: 'tangled-yarn', name: 'Twisted Tangle', emoji: '🧶', cat: 'Puzzle', src: `${GZ}/tangled-yarn/` },
+            { id: 'wood-block', name: 'Wood Block Puzzle', emoji: '🪵', cat: 'Puzzle', src: `${GZ}/wood-block-puzzle/` },
+            { id: 'bridge-builder-gz', name: 'Bridge Builder', emoji: '🌉', cat: 'Strategy', src: `${GZ}/bridge-builder/` },
+            { id: 'jewel-coloring', name: 'Jewel Coloring', emoji: '💎', cat: 'Casual', src: `${GZ}/jewel-coloring/` },
+            { id: 'basketball-shoot', name: 'Basketball Shoot', emoji: '🏀', cat: 'Sports', src: `${GZ}/basketball-shoot/` },
+            { id: 'bowling-gz', name: 'Bowling', emoji: '🎳', cat: 'Sports', src: `${GZ}/bowling/` },
+            { id: 'doodle-jump-gz', name: 'Doodle Jump', emoji: '✏️', cat: 'Arcade', src: `${GZ}/doodle-jump/` },
+            { id: 'pacman-gz', name: 'Pac-Man', emoji: '👻', cat: 'Arcade', src: `${GZ}/pacman/` },
+            { id: 'space-invaders-gz', name: 'Space Invaders', emoji: '👾', cat: 'Arcade', src: `${GZ}/space-invaders/` },
+            { id: 'frogger-gz', name: 'Frogger', emoji: '🐸', cat: 'Arcade', src: `${GZ}/frogger/` },
+            { id: 'breakout-gz', name: 'Breakout', emoji: '🧱', cat: 'Arcade', src: `${GZ}/breakout/` },
+            { id: 'asteroids-gz', name: 'Asteroids', emoji: '☄️', cat: 'Arcade', src: `${GZ}/asteroids/` },
+            { id: 'galaga-gz', name: 'Galaga', emoji: '🚀', cat: 'Arcade', src: `${GZ}/galaga/` },
+            { id: 'bubble-shooter-gz', name: 'Bubble Shooter', emoji: '🫧', cat: 'Puzzle', src: `${GZ}/bubble-shooter/` },
+            { id: 'bejeweled-gz', name: 'Bejeweled', emoji: '💎', cat: 'Puzzle', src: `${GZ}/bejeweled/` },
+            { id: 'candy-crush-gz', name: 'Candy Crush', emoji: '🍬', cat: 'Puzzle', src: `${GZ}/candy-crush/` },
+            { id: 'zuma-gz', name: 'Zuma', emoji: '🐸', cat: 'Puzzle', src: `${GZ}/zuma/` },
+            { id: 'angry-birds-gz', name: 'Angry Birds', emoji: '🐦', cat: 'Puzzle', src: `${GZ}/angry-birds/` },
+            { id: 'subway-surfers-gz', name: 'Subway Surfers', emoji: '🏃', cat: 'Arcade', src: `${GZ}/subway-surfers/` },
+            { id: 'temple-run-gz', name: 'Temple Run', emoji: '🏛️', cat: 'Arcade', src: `${GZ}/temple-run/` },
+            { id: 'jetpack-joyride-gz', name: 'Jetpack Joyride', emoji: '🚀', cat: 'Arcade', src: `${GZ}/jetpack-joyride/` },
+            { id: 'fruit-ninja-gz', name: 'Fruit Ninja', emoji: '🍉', cat: 'Arcade', src: `${GZ}/fruit-ninja/` },
+            { id: 'plants-zombies-gz', name: 'Plants vs Zombies', emoji: '🌻', cat: 'Strategy', src: `${GZ}/plants-vs-zombies/` },
+            { id: 'bloons-td-gz', name: 'Bloons TD', emoji: '🎈', cat: 'Strategy', src: `${GZ}/bloons-td/` },
+            { id: 'age-war-gz', name: 'Age of War', emoji: '🏰', cat: 'Strategy', src: `${GZ}/age-of-war/` },
+            { id: 'stick-war-gz', name: 'Stick War', emoji: '⚔️', cat: 'Strategy', src: `${GZ}/stick-war/` },
+            { id: 'wordle-gz', name: 'Wordle', emoji: '📖', cat: 'Word', src: `${GZ}/wordle/` },
+            { id: 'hangman-gz', name: 'Hangman', emoji: '💀', cat: 'Word', src: `${GZ}/hangman/` },
+            { id: 'typing-test-gz', name: 'Typing Test', emoji: '⌨️', cat: 'Word', src: `${GZ}/typing-test/` },
+            { id: 'color-sort-gz', name: 'Color Sort', emoji: '🎨', cat: 'Puzzle', src: `${GZ}/color-sort/` },
+            { id: 'water-sort-gz', name: 'Water Sort', emoji: '💧', cat: 'Puzzle', src: `${GZ}/water-sort/` },
+            { id: 'ball-sort-gz', name: 'Ball Sort', emoji: '🔴', cat: 'Puzzle', src: `${GZ}/ball-sort/` },
+            { id: 'jigsaw-gz', name: 'Jigsaw Puzzle', emoji: '🧩', cat: 'Puzzle', src: `${GZ}/jigsaw/` },
+            { id: 'connect4-gz', name: 'Connect 4', emoji: '🟡', cat: 'Strategy', src: `${GZ}/connect-4/` },
+            { id: 'tic-tac-toe-gz', name: 'Tic Tac Toe', emoji: '❌', cat: 'Strategy', src: `${GZ}/tic-tac-toe/` },
+            { id: 'battleship-gz', name: 'Battleship', emoji: '🚢', cat: 'Strategy', src: `${GZ}/battleship/` },
+            { id: 'mahjong-gz', name: 'Mahjong', emoji: '🀄', cat: 'Puzzle', src: `${GZ}/mahjong/` },
+            { id: 'domino-gz', name: 'Dominoes', emoji: '🁣', cat: 'Puzzle', src: `${GZ}/dominoes/` },
+            { id: 'trivia-gz', name: 'Trivia Quiz', emoji: '❓', cat: 'Trivia', src: `${GZ}/trivia/` },
+            { id: 'math-gz', name: 'Math Quiz', emoji: '➗', cat: 'Trivia', src: `${GZ}/math-quiz/` },
+            { id: 'geography-gz', name: 'Geography Quiz', emoji: '🌍', cat: 'Trivia', src: `${GZ}/geography-quiz/` },
+            { id: 'crossy-road-gz', name: 'Crossy Road', emoji: '🐔', cat: 'Arcade', src: `${GZ}/crossy-road/` },
+            { id: 'flappy-bird-gz', name: 'Flappy Bird', emoji: '🐦', cat: 'Arcade', src: `${GZ}/flappy-bird/` },
+            { id: 'geometry-dash-gz', name: 'Geometry Dash', emoji: '🔺', cat: 'Arcade', src: `${GZ}/geometry-dash/` },
+            { id: 'color-switch-gz', name: 'Color Switch', emoji: '🎨', cat: 'Arcade', src: `${GZ}/color-switch/` },
+            { id: 'stack-gz', name: 'Stack', emoji: '📦', cat: 'Arcade', src: `${GZ}/stack/` },
+            { id: 'piano-tiles-gz', name: 'Piano Tiles', emoji: '🎹', cat: 'Arcade', src: `${GZ}/piano-tiles/` },
+            { id: 'moto-x3m-gz', name: 'Moto X3M', emoji: '🏍️', cat: 'Racing', src: `${GZ}/moto-x3m/` },
+            { id: 'hill-climb-gz', name: 'Hill Climb Racing', emoji: '🚙', cat: 'Racing', src: `${GZ}/hill-climb-racing/` },
+            { id: 'happy-wheels-gz', name: 'Happy Wheels', emoji: '🛴', cat: 'Racing', src: `${GZ}/happy-wheels/` },
+            { id: 'drifting-gz', name: 'Drift Boss', emoji: '🚗', cat: 'Racing', src: `${GZ}/drift-boss/` },
+            { id: 'car-racing-gz', name: 'Car Racing', emoji: '🏁', cat: 'Racing', src: `${GZ}/car-racing/` },
+            { id: 'stickman-hook-gz', name: 'Stickman Hook', emoji: '🪝', cat: 'Arcade', src: `${GZ}/stickman-hook/` },
+            { id: 'learn-fly-gz', name: 'Learn to Fly', emoji: '🐧', cat: 'Arcade', src: `${GZ}/learn-to-fly/` },
+            { id: 'raft-wars-gz', name: 'Raft Wars', emoji: '🛶', cat: 'Strategy', src: `${GZ}/raft-wars/` },
+
+            // ====== PLAY PAGER EMBED GAMES ======
+            { id: 'chess-pp', name: 'Chess', emoji: '♟️', cat: 'Strategy', src: `${PP}/chess/index.html` },
+            { id: 'reversi-pp', name: 'Othello Reversi', emoji: '⚫', cat: 'Strategy', src: `${PP}/reversi/index.html` },
+            { id: 'checkers-pp', name: 'Checkers', emoji: '⬛', cat: 'Strategy', src: `${PP}/checkers/index.html` },
+            { id: 'wordpuzzle-pp', name: 'Word Puzzle', emoji: '🔤', cat: 'Word', src: `${PP}/wordpuzzle/index.html` },
+            { id: 'cubes-pp', name: 'Falling Cubes', emoji: '🧊', cat: 'Arcade', src: `${PP}/cubes/index.html` },
+            { id: 'solitaire-pp', name: 'Solitaire', emoji: '🃏', cat: 'Card', src: `${PP}/solitaire/index.html` },
+            { id: 'sudoku-pp', name: 'Sudoku', emoji: '🔢', cat: 'Puzzle', src: `${PP}/sudoku/index.html` },
+
+            // ====== MORE UNIQUE GAME VARIATIONS (CDN-based) ======
+            { id: 'snow-rider', name: 'Snow Rider 3D', emoji: '🏂', cat: 'Racing', src: `${UNBLOCKED_CDN}/snow-rider-3d` },
+            { id: 'drifty', name: 'Drifty', emoji: '🚗', cat: 'Racing', src: `${UNBLOCKED_CDN}/drifty` },
+            { id: 'master-racing', name: 'Master Racing', emoji: '🏎️', cat: 'Racing', src: `${UNBLOCKED_CDN}/master-racing` },
+            { id: 'retro-drift', name: 'Retro Drift', emoji: '🚗', cat: 'Racing', src: `${UNBLOCKED_CDN}/retro-drift` },
+            { id: 'car-eater', name: 'Car Eater', emoji: '🚗', cat: 'Arcade', src: `${UNBLOCKED_CDN}/car-eater` },
+            { id: 'ultimate-car', name: 'Ultimate Car Driving', emoji: '🚗', cat: 'Simulation', src: `${UNBLOCKED_CDN}/ultimate-car-driving` },
+            { id: 'city-driving', name: 'City Driving', emoji: '🚗', cat: 'Simulation', src: `${UNBLOCKED_CDN}/city-driving` },
+            { id: 'off-road', name: 'Off Road Driving', emoji: '🚙', cat: 'Racing', src: `${UNBLOCKED_CDN}/off-road-driving` },
+            { id: 'monster-truck-cdn', name: 'Monster Truck', emoji: '🚛', cat: 'Racing', src: `${UNBLOCKED_CDN}/monster-truck` },
+            { id: 'bike-race-cdn', name: 'Bike Race', emoji: '🚲', cat: 'Racing', src: `${UNBLOCKED_CDN}/bike-race` },
+            { id: 'mountain-bike', name: 'Mountain Bike', emoji: '🚵', cat: 'Racing', src: `${UNBLOCKED_CDN}/mountain-bike` },
+            { id: 'jet-ski', name: 'Jet Ski Race', emoji: '🚤', cat: 'Racing', src: `${UNBLOCKED_CDN}/jet-ski` },
+            { id: 'boat-race', name: 'Boat Race', emoji: '⛵', cat: 'Racing', src: `${UNBLOCKED_CDN}/boat-race` },
+            { id: 'f1-race', name: 'F1 Race', emoji: '🏎️', cat: 'Racing', src: `${UNBLOCKED_CDN}/f1-race` },
+            { id: 'drag-race', name: 'Drag Race', emoji: '🏁', cat: 'Racing', src: `${UNBLOCKED_CDN}/drag-race` },
+            { id: 'moto-racing', name: 'Moto Racing', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/moto-racing` },
+            { id: 'dirt-bike', name: 'Dirt Bike', emoji: '🏍️', cat: 'Racing', src: `${UNBLOCKED_CDN}/dirt-bike` },
+            { id: 'atv-race', name: 'ATV Race', emoji: '🚙', cat: 'Racing', src: `${UNBLOCKED_CDN}/atv-race` },
+            { id: 'soccer-physics', name: 'Soccer Physics', emoji: '⚽', cat: 'Sports', src: `${UNBLOCKED_CDN}/soccer-physics` },
+            { id: 'soccer-heads', name: 'Soccer Heads', emoji: '⚽', cat: 'Sports', src: `${UNBLOCKED_CDN}/soccer-heads` },
+            { id: 'penalty-shoot', name: 'Penalty Shootout', emoji: '⚽', cat: 'Sports', src: `${UNBLOCKED_CDN}/penalty-shootout` },
+            { id: 'football-kick', name: 'Football Kick', emoji: '🏈', cat: 'Sports', src: `${UNBLOCKED_CDN}/football-kick` },
+            { id: 'baseball-cdn', name: 'Baseball', emoji: '⚾', cat: 'Sports', src: `${UNBLOCKED_CDN}/baseball` },
+            { id: 'tennis-cdn', name: 'Tennis', emoji: '🎾', cat: 'Sports', src: `${UNBLOCKED_CDN}/tennis` },
+            { id: 'golf-cdn', name: 'Golf', emoji: '⛳', cat: 'Sports', src: `${UNBLOCKED_CDN}/golf` },
+            { id: 'mini-golf-cdn', name: 'Mini Golf', emoji: '⛳', cat: 'Sports', src: `${UNBLOCKED_CDN}/mini-golf` },
+            { id: 'pool-cdn', name: 'Pool', emoji: '🎱', cat: 'Sports', src: `${UNBLOCKED_CDN}/pool` },
+            { id: 'darts-cdn', name: 'Darts', emoji: '🎯', cat: 'Sports', src: `${UNBLOCKED_CDN}/darts` },
+            { id: 'archery-cdn', name: 'Archery', emoji: '🏹', cat: 'Sports', src: `${UNBLOCKED_CDN}/archery` },
+            { id: 'bowling-cdn', name: 'Bowling', emoji: '🎳', cat: 'Sports', src: `${UNBLOCKED_CDN}/bowling` },
+            { id: 'fishing-cdn', name: 'Fishing', emoji: '🎣', cat: 'Sports', src: `${UNBLOCKED_CDN}/fishing` },
+            { id: 'table-tennis-cdn', name: 'Table Tennis', emoji: '🏓', cat: 'Sports', src: `${UNBLOCKED_CDN}/table-tennis` },
+            { id: 'badminton-cdn', name: 'Badminton', emoji: '🏸', cat: 'Sports', src: `${UNBLOCKED_CDN}/badminton` },
+            { id: 'volleyball-cdn', name: 'Volleyball', emoji: '🏐', cat: 'Sports', src: `${UNBLOCKED_CDN}/volleyball` },
+            { id: 'hockey-cdn', name: 'Hockey', emoji: '🏑', cat: 'Sports', src: `${UNBLOCKED_CDN}/hockey` },
+            { id: 'boxing-cdn', name: 'Boxing', emoji: '🥊', cat: 'Sports', src: `${UNBLOCKED_CDN}/boxing` },
+            { id: 'wrestling-cdn', name: 'Wrestling', emoji: '🤼', cat: 'Sports', src: `${UNBLOCKED_CDN}/wrestling` },
+            { id: 'karate-cdn', name: 'Karate', emoji: '🥋', cat: 'Sports', src: `${UNBLOCKED_CDN}/karate` },
+            { id: 'fencing-cdn', name: 'Fencing', emoji: '🤺', cat: 'Sports', src: `${UNBLOCKED_CDN}/fencing` },
+            { id: 'cricket-cdn', name: 'Cricket', emoji: '🏏', cat: 'Sports', src: `${UNBLOCKED_CDN}/cricket` },
+            { id: 'billiards-cdn', name: 'Billiards', emoji: '🎱', cat: 'Sports', src: `${UNBLOCKED_CDN}/billiards` },
+            { id: 'curling-cdn', name: 'Curling', emoji: '🥌', cat: 'Sports', src: `${UNBLOCKED_CDN}/curling` },
+            { id: 'skateboard-cdn', name: 'Skateboard', emoji: '🛹', cat: 'Sports', src: `${UNBLOCKED_CDN}/skateboard` },
+            { id: 'surfing-cdn', name: 'Surfing', emoji: '🏄', cat: 'Sports', src: `${UNBLOCKED_CDN}/surfing` },
+            { id: 'skiing-cdn', name: 'Skiing', emoji: '⛷️', cat: 'Sports', src: `${UNBLOCKED_CDN}/skiing` },
+            { id: 'snowboard-cdn', name: 'Snowboard', emoji: '🏂', cat: 'Sports', src: `${UNBLOCKED_CDN}/snowboard` },
+            { id: 'zigzag', name: 'ZigZag', emoji: '⚡', cat: 'Arcade', src: `${UNBLOCKED_CDN}/zigzag` },
+            { id: 'red-ball', name: 'Red Ball', emoji: '🔴', cat: 'Platformer', src: `${UNBLOCKED_CDN}/red-ball` },
+            { id: 'red-ball-2', name: 'Red Ball 2', emoji: '🔴', cat: 'Platformer', src: `${UNBLOCKED_CDN}/red-ball-2` },
+            { id: 'red-ball-3', name: 'Red Ball 3', emoji: '🔴', cat: 'Platformer', src: `${UNBLOCKED_CDN}/red-ball-3` },
+            { id: 'red-ball-4', name: 'Red Ball 4', emoji: '🔴', cat: 'Platformer', src: `${UNBLOCKED_CDN}/red-ball-4` },
+            { id: 'blue-ball', name: 'Blue Ball', emoji: '🔵', cat: 'Platformer', src: `${UNBLOCKED_CDN}/blue-ball` },
+            { id: 'bouncy-balls', name: 'Bouncy Balls', emoji: '🔴', cat: 'Arcade', src: `${UNBLOCKED_CDN}/bouncy-balls` },
+            { id: 'the-lost-ball', name: 'The Lost Ball', emoji: '⚪', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/the-lost-ball` },
+            { id: 'bubble-tower', name: 'Bubble Tower', emoji: '🫧', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/bubble-tower` },
+            { id: 'bubble-pop', name: 'Bubble Pop', emoji: '🫧', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/bubble-pop` },
+            { id: 'jelly-truck-2', name: 'Jelly Truck 2', emoji: '🛻', cat: 'Racing', src: `${UNBLOCKED_CDN}/jelly-truck-2` },
+            { id: 'truck-loader', name: 'Truck Loader', emoji: '🚛', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/truck-loader` },
+            { id: 'truck-loader-2', name: 'Truck Loader 2', emoji: '🚛', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/truck-loader-2` },
+            { id: 'truck-loader-3', name: 'Truck Loader 3', emoji: '🚛', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/truck-loader-3` },
+            { id: 'truck-loader-4', name: 'Truck Loader 4', emoji: '🚛', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/truck-loader-4` },
+            { id: 'truck-loader-5', name: 'Truck Loader 5', emoji: '🚛', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/truck-loader-5` },
+            { id: 'draw-attack', name: 'Draw Attack', emoji: '✏️', cat: 'Action', src: `${UNBLOCKED_CDN}/draw-attack` },
+            { id: 'draw-climber', name: 'Draw Climber', emoji: '✏️', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/draw-climber` },
+            { id: 'draw-this', name: 'Draw This', emoji: '✏️', cat: 'Casual', src: `${UNBLOCKED_CDN}/draw-this` },
+            { id: 'draw-it', name: 'Draw It', emoji: '✏️', cat: 'Casual', src: `${UNBLOCKED_CDN}/draw-it` },
+            { id: 'quick-draw', name: 'Quick Draw', emoji: '✏️', cat: 'Casual', src: `${UNBLOCKED_CDN}/quick-draw` },
+            { id: 'art-class', name: 'Art Class', emoji: '🎨', cat: 'Casual', src: `${UNBLOCKED_CDN}/art-class` },
+            { id: 'paint-online', name: 'Paint Online', emoji: '🎨', cat: 'Casual', src: `${UNBLOCKED_CDN}/paint-online` },
+            { id: 'pixel-art', name: 'Pixel Art', emoji: '🖼️', cat: 'Casual', src: `${UNBLOCKED_CDN}/pixel-art` },
+            { id: 'battle-paint', name: 'Battle Paint', emoji: '🎨', cat: 'Action', src: `${UNBLOCKED_CDN}/battle-paint` },
+            { id: 'color-world', name: 'Color World', emoji: '🌈', cat: 'Casual', src: `${UNBLOCKED_CDN}/color-world` },
+            { id: 'merge-fruit', name: 'Merge Fruit', emoji: '🍇', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/merge-fruit` },
+            { id: 'merge-animal', name: 'Merge Animal', emoji: '🐾', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/merge-animal` },
+            { id: 'merge-dino', name: 'Merge Dino', emoji: '🦕', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/merge-dino` },
+            { id: 'merge-robot', name: 'Merge Robot', emoji: '🤖', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/merge-robot` },
+            { id: 'merge-magic', name: 'Merge Magic', emoji: '🪄', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/merge-magic` },
+            { id: 'merge-gems-cdn', name: 'Merge Gems', emoji: '💎', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/merge-gems` },
+            { id: 'idle-farm-cdn', name: 'Idle Farm', emoji: '🌾', cat: 'Idle', src: `${UNBLOCKED_CDN}/idle-farm` },
+            { id: 'idle-miner-cdn', name: 'Idle Miner', emoji: '⛏️', cat: 'Idle', src: `${UNBLOCKED_CDN}/idle-miner` },
+            { id: 'idle-tycoon-cdn', name: 'Idle Tycoon', emoji: '🏢', cat: 'Idle', src: `${UNBLOCKED_CDN}/idle-tycoon` },
+            { id: 'idle-restaurant', name: 'Idle Restaurant', emoji: '🍽️', cat: 'Idle', src: `${UNBLOCKED_CDN}/idle-restaurant` },
+            { id: 'idle-bakery', name: 'Idle Bakery', emoji: '🥖', cat: 'Idle', src: `${UNBLOCKED_CDN}/idle-bakery` },
+            { id: 'idle-pizza', name: 'Idle Pizza', emoji: '🍕', cat: 'Idle', src: `${UNBLOCKED_CDN}/idle-pizza` },
+            { id: 'fly-plane', name: 'Fly Plane', emoji: '✈️', cat: 'Simulation', src: `${UNBLOCKED_CDN}/fly-plane` },
+            { id: 'flight-sim', name: 'Flight Simulator', emoji: '✈️', cat: 'Simulation', src: `${UNBLOCKED_CDN}/flight-simulator` },
+            { id: 'paper-plane', name: 'Paper Plane', emoji: '✈️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/paper-plane` },
+            { id: 'helicopter-cdn', name: 'Helicopter', emoji: '🚁', cat: 'Arcade', src: `${UNBLOCKED_CDN}/helicopter` },
+            { id: 'drone-sim', name: 'Drone Sim', emoji: '🛸', cat: 'Simulation', src: `${UNBLOCKED_CDN}/drone-sim` },
+            { id: 'space-shooter', name: 'Space Shooter', emoji: '🚀', cat: 'Action', src: `${UNBLOCKED_CDN}/space-shooter` },
+            { id: 'astro-crasher', name: 'Astro Crasher', emoji: '☄️', cat: 'Arcade', src: `${UNBLOCKED_CDN}/astro-crasher` },
+            { id: 'moon-landing', name: 'Moon Landing', emoji: '🌙', cat: 'Simulation', src: `${UNBLOCKED_CDN}/moon-landing` },
+            { id: 'solar-system', name: 'Solar System', emoji: '🪐', cat: 'Simulation', src: `${UNBLOCKED_CDN}/solar-system` },
+            { id: 'gravity-ball', name: 'Gravity Ball', emoji: '🌍', cat: 'Puzzle', src: `${UNBLOCKED_CDN}/gravity-ball` },
+            { id: 'orbit-sim', name: 'Orbit Sim', emoji: '🔄', cat: 'Simulation', src: `${UNBLOCKED_CDN}/orbit-sim` },
+            { id: 'snake-3d', name: 'Snake 3D', emoji: '🐍', cat: 'Arcade', src: `${UNBLOCKED_CDN}/snake-3d` },
+            { id: 'pacman-3d', name: 'Pac-Man 3D', emoji: '👻', cat: 'Arcade', src: `${UNBLOCKED_CDN}/pacman-3d` },
+            { id: 'tetris-3d', name: 'Tetris 3D', emoji: '🔷', cat: 'Arcade', src: `${UNBLOCKED_CDN}/tetris-3d` },
+            { id: 'royale-battle', name: 'Royale Battle', emoji: '👑', cat: 'Action', src: `${UNBLOCKED_CDN}/royale-battle` },
+            { id: 'sniper-cdn', name: 'Sniper', emoji: '🎯', cat: 'Action', src: `${UNBLOCKED_CDN}/sniper` },
+            { id: 'commando-cdn', name: 'Commando', emoji: '🔫', cat: 'Action', src: `${UNBLOCKED_CDN}/commando` },
+            { id: 'zombie-shooter-cdn', name: 'Zombie Shooter', emoji: '🧟', cat: 'Action', src: `${UNBLOCKED_CDN}/zombie-shooter` },
+            { id: 'alien-shooter', name: 'Alien Shooter', emoji: '👽', cat: 'Action', src: `${UNBLOCKED_CDN}/alien-shooter` },
+            { id: 'ninja-cdn', name: 'Ninja', emoji: '🥷', cat: 'Action', src: `${UNBLOCKED_CDN}/ninja` },
+            { id: 'samurai-cdn', name: 'Samurai', emoji: '🗡️', cat: 'Action', src: `${UNBLOCKED_CDN}/samurai` },
+            { id: 'knight-cdn', name: 'Knight', emoji: '⚔️', cat: 'Action', src: `${UNBLOCKED_CDN}/knight` },
+            { id: 'viking-cdn', name: 'Viking', emoji: '🪓', cat: 'Action', src: `${UNBLOCKED_CDN}/viking` },
+            { id: 'pirate-cdn', name: 'Pirate', emoji: '🏴‍☠️', cat: 'Action', src: `${UNBLOCKED_CDN}/pirate` },
+            { id: 'cowboy-cdn', name: 'Cowboy', emoji: '🤠', cat: 'Action', src: `${UNBLOCKED_CDN}/cowboy` },
+            { id: 'spider-fight', name: 'Spider Fight', emoji: '🕷️', cat: 'Action', src: `${UNBLOCKED_CDN}/spider-fight` },
+            { id: 'bug-fight', name: 'Bug Fight', emoji: '🐛', cat: 'Action', src: `${UNBLOCKED_CDN}/bug-fight` },
+            { id: 'monster-fight', name: 'Monster Fight', emoji: '👹', cat: 'Action', src: `${UNBLOCKED_CDN}/monster-fight` },
+            { id: 'dragon-fight', name: 'Dragon Fight', emoji: '🐉', cat: 'Action', src: `${UNBLOCKED_CDN}/dragon-fight` },
+            { id: 'robot-fight', name: 'Robot Fight', emoji: '🤖', cat: 'Action', src: `${UNBLOCKED_CDN}/robot-fight` },
+            { id: 'duck-life', name: 'Duck Life', emoji: '🦆', cat: 'Simulation', src: `${UNBLOCKED_CDN}/duck-life` },
+            { id: 'dog-life', name: 'Dog Life', emoji: '🐕', cat: 'Simulation', src: `${UNBLOCKED_CDN}/dog-life` },
+            { id: 'cat-life', name: 'Cat Life', emoji: '🐱', cat: 'Simulation', src: `${UNBLOCKED_CDN}/cat-life` },
+            { id: 'horse-life', name: 'Horse Life', emoji: '🐴', cat: 'Simulation', src: `${UNBLOCKED_CDN}/horse-life` },
+            { id: 'farm-life', name: 'Farm Life', emoji: '🌾', cat: 'Simulation', src: `${UNBLOCKED_CDN}/farm-life` },
+            { id: 'zoo-life', name: 'Zoo Life', emoji: '🦁', cat: 'Simulation', src: `${UNBLOCKED_CDN}/zoo-life` },
+            { id: 'pet-shop', name: 'Pet Shop', emoji: '🐾', cat: 'Simulation', src: `${UNBLOCKED_CDN}/pet-shop` },
+            { id: 'vet-sim', name: 'Vet Simulator', emoji: '🏥', cat: 'Simulation', src: `${UNBLOCKED_CDN}/vet-simulator` },
+            { id: 'doctor-sim', name: 'Doctor Sim', emoji: '🩺', cat: 'Simulation', src: `${UNBLOCKED_CDN}/doctor-sim` },
+            { id: 'dentist-sim', name: 'Dentist Sim', emoji: '🦷', cat: 'Simulation', src: `${UNBLOCKED_CDN}/dentist-sim` },
+            { id: 'chef-sim', name: 'Chef Sim', emoji: '👨‍🍳', cat: 'Simulation', src: `${UNBLOCKED_CDN}/chef-sim` },
+            { id: 'pizza-sim', name: 'Pizza Sim', emoji: '🍕', cat: 'Simulation', src: `${UNBLOCKED_CDN}/pizza-sim` },
+            { id: 'burger-sim', name: 'Burger Sim', emoji: '🍔', cat: 'Simulation', src: `${UNBLOCKED_CDN}/burger-sim` },
+            { id: 'cake-sim', name: 'Cake Sim', emoji: '🎂', cat: 'Simulation', src: `${UNBLOCKED_CDN}/cake-sim` },
+            { id: 'coffee-sim', name: 'Coffee Sim', emoji: '☕', cat: 'Simulation', src: `${UNBLOCKED_CDN}/coffee-sim` },
+            { id: 'icecream-sim', name: 'Ice Cream Sim', emoji: '🍦', cat: 'Simulation', src: `${UNBLOCKED_CDN}/ice-cream-sim` },
+            { id: 'dunk-tank', name: 'Dunk Tank', emoji: '💧', cat: 'Arcade', src: `${UNBLOCKED_CDN}/dunk-tank` },
+            { id: 'water-gun', name: 'Water Gun', emoji: '🔫', cat: 'Arcade', src: `${UNBLOCKED_CDN}/water-gun` },
+            { id: 'balloon-pop', name: 'Balloon Pop', emoji: '🎈', cat: 'Arcade', src: `${UNBLOCKED_CDN}/balloon-pop` },
+            { id: 'balloon-arrow', name: 'Balloon Arrow', emoji: '🎯', cat: 'Arcade', src: `${UNBLOCKED_CDN}/balloon-arrow` },
+            { id: 'claw-machine', name: 'Claw Machine', emoji: '🦀', cat: 'Arcade', src: `${UNBLOCKED_CDN}/claw-machine` },
+            { id: 'prize-wheel', name: 'Prize Wheel', emoji: '🎡', cat: 'Casual', src: `${UNBLOCKED_CDN}/prize-wheel` },
+            { id: 'ring-toss-cdn', name: 'Ring Toss', emoji: '⭕', cat: 'Sports', src: `${UNBLOCKED_CDN}/ring-toss` },
+            { id: 'horse-racing', name: 'Horse Racing', emoji: '🐎', cat: 'Sports', src: `${UNBLOCKED_CDN}/horse-racing` },
+            { id: 'dog-racing', name: 'Dog Racing', emoji: '🐕', cat: 'Sports', src: `${UNBLOCKED_CDN}/dog-racing` },
+            { id: 'camel-race', name: 'Camel Race', emoji: '🐪', cat: 'Sports', src: `${UNBLOCKED_CDN}/camel-race` },
+            { id: 'turtle-race', name: 'Turtle Race', emoji: '🐢', cat: 'Sports', src: `${UNBLOCKED_CDN}/turtle-race` },
+        ];
+
+        // ===== STEAM APPS =====
+        const STEAM_APPS = [
+            { name: 'Counter-Strike 2', emoji: '🔫', url: 'https://store.steampowered.com/app/730/CounterStrike_2/' },
+            { name: 'Dota 2', emoji: '⚔️', url: 'https://store.steampowered.com/app/570/Dota_2/' },
+            { name: 'PUBG: BATTLEGROUNDS', emoji: '🎯', url: 'https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/' },
+            { name: 'Apex Legends', emoji: '🔥', url: 'https://store.steampowered.com/app/1172470/Apex_Legends/' },
+            { name: 'Grand Theft Auto V', emoji: '🚗', url: 'https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/' },
+            { name: 'Rust', emoji: '🦀', url: 'https://store.steampowered.com/app/252490/Rust/' },
+            { name: 'Team Fortress 2', emoji: '🪖', url: 'https://store.steampowered.com/app/440/Team_Fortress_2/' },
+            { name: 'War Thunder', emoji: '✈️', url: 'https://store.steampowered.com/app/236390/War_Thunder/' },
+            { name: 'Destiny 2', emoji: '🌌', url: 'https://store.steampowered.com/app/1085660/Destiny_2/' },
+            { name: 'Call of Duty®', emoji: '🎖️', url: 'https://store.steampowered.com/app/1938090/Call_of_Duty/' },
+            { name: 'Valheim', emoji: '⚡', url: 'https://store.steampowered.com/app/892970/Valheim/' },
+            { name: 'Stardew Valley', emoji: '🌾', url: 'https://store.steampowered.com/app/413150/Stardew_Valley/' },
+            { name: 'Cyberpunk 2077', emoji: '🔷', url: 'https://store.steampowered.com/app/1091500/Cyberpunk_2077/' },
+            { name: 'Elden Ring', emoji: '⚔️', url: 'https://store.steampowered.com/app/1245620/ELDEN_RING/' },
+            { name: 'Red Dead Redemption 2', emoji: '🤠', url: 'https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/' },
+            { name: 'The Witcher 3', emoji: '🐺', url: 'https://store.steampowered.com/app/292030/The_Witcher_3/' },
+            { name: 'Sid Meier\'s Civilization VI', emoji: '🏛️', url: 'https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/' },
+            { name: 'Rainbow Six Siege', emoji: '🎯', url: 'https://store.steampowered.com/app/359550/Tom_Clancys_Rainbow_Six_Siege/' },
+            { name: 'Left 4 Dead 2', emoji: '🧟', url: 'https://store.steampowered.com/app/550/Left_4_Dead_2/' },
+            { name: 'Fall Guys', emoji: '🫘', url: 'https://store.steampowered.com/app/1097150/Fall_Guys/' },
+            { name: 'Among Us', emoji: '🚀', url: 'https://store.steampowered.com/app/945360/Among_Us/' },
+            { name: 'Terraria', emoji: '⛏️', url: 'https://store.steampowered.com/app/105600/Terraria/' },
+            { name: 'Garry\'s Mod', emoji: '🔧', url: 'https://store.steampowered.com/app/4000/Garrys_Mod/' },
+            { name: 'DayZ', emoji: '🧟', url: 'https://store.steampowered.com/app/221100/DayZ/' },
+            { name: 'ARK: Survival Evolved', emoji: '🦖', url: 'https://store.steampowered.com/app/346110/ARK_Survival_Evolved/' },
+            { name: 'The Forest', emoji: '🌲', url: 'https://store.steampowered.com/app/242760/The_Forest/' },
+            { name: 'Hades', emoji: '🏛️', url: 'https://store.steampowered.com/app/1145360/Hades/' },
+            { name: 'Hollow Knight', emoji: '🪲', url: 'https://store.steampowered.com/app/367520/Hollow_Knight/' },
+            { name: 'Baldur\'s Gate 3', emoji: '🎲', url: 'https://store.steampowered.com/app/1086940/Baldurs_Gate_3/' },
+            { name: 'Palworld', emoji: '🎮', url: 'https://store.steampowered.com/app/1623730/Palworld/' },
+            { name: 'Wallpaper Engine', emoji: '🖼️', url: 'https://store.steampowered.com/app/431960/Wallpaper_Engine/' },
+            { name: 'Steam Link', emoji: '🔗', url: 'https://store.steampowered.com/app/353380/Steam_Link/' },
+        ];
+
+        // ===== STATE =====
+        let currentCategory = 'All';
+        let currentModel = 'gpt';
+
+        // ===== RENDER GAMES =====
+        function getCategories() {
+            const cats = ['All', ...new Set(GAMES.map(g => g.cat))];
+            return cats;
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoryChips');
+            container.innerHTML = '';
+            const cats = getCategories();
+            cats.forEach(c => {
+                const chip = document.createElement('span');
+                chip.className = 'chip' + (c === currentCategory ? ' active' : '');
+                chip.textContent = c;
+                chip.onclick = () => {
+                    currentCategory = c;
+                    renderCategories();
+                    renderGames();
+                };
+                container.appendChild(chip);
+            });
+        }
+
+        function renderGames(filter = '') {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            let games = GAMES;
+            if (currentCategory !== 'All') {
+                games = games.filter(g => g.cat === currentCategory);
+            }
+            if (filter) {
+                const q = filter.toLowerCase();
+                games = games.filter(g => g.name.toLowerCase().includes(q) || g.cat.toLowerCase().includes(q));
+            }
+            games.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="thumb">${g.emoji}</div>
+                    <div class="info">
+                        <h3>${g.name}</h3>
+                        <p>${g.cat}</p>
+                    </div>
+                `;
+                card.onclick = () => openGame(g);
+                grid.appendChild(card);
+            });
+            if (games.length === 0) {
+                grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text2);">No games found. Try a different search or category.</p>';
+            }
+            updateGameCount(games.length, games.length);
+        }
+
+        function updateGameCount(shown, total) {
+            const title = document.getElementById('pageTitle');
+            title.textContent = `🎮 ${shown}/${GAMES.length} Unblocked Games`;
+        }
+
+        // ===== FILTER =====
+        function filterGames() {
+            const q = document.getElementById('searchInput').value;
+            renderGames(q);
+        }
+
+        // ===== OPEN / CLOSE GAME =====
+        function openGame(game) {
+            document.getElementById('gameTitle').textContent = `🎮 ${game.name}`;
+            document.getElementById('gameFrame').src = game.src;
+            document.getElementById('gameOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGame() {
+            document.getElementById('gameOverlay').classList.remove('open');
+            document.getElementById('gameFrame').src = '';
+            document.body.style.overflow = '';
+        }
+
+        // ===== SIDEBAR =====
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('expanded');
+        }
+
+        // ===== TAB SWITCHING =====
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add('active');
+
+            const titles = {
+                games: `🎮 ${GAMES.length} Unblocked Games`,
+                steam: '🟦 Steam Apps & Games',
+                social: '🌐 Social Feed',
+                chat: '🤖 AI Chat'
+            };
+            document.getElementById('pageTitle').textContent = titles[tab] || 'GameHub Pro';
+            document.getElementById('searchBox').style.display = tab === 'games' ? 'flex' : 'none';
+        }
+
+        // ===== STEAM RENDER =====
+        function renderSteam() {
+            const grid = document.getElementById('steamGrid');
+            STEAM_APPS.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'steam-card';
+                card.innerHTML = `
+                    <div class="steam-icon">${app.emoji}</div>
+                    <h3>${app.name}</h3>
+                    <p>Steam Store</p>
+                    <a href="${app.url}" target="_blank" rel="noopener">Open in Steam</a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== CHAT =====
+        const CHAT_RESPONSES = {
+            gpt: [
+                "Great question! Let me break this down for you.",
+                "Here's what I know. The key thing to understand is...",
+                "Interesting topic! Here are my thoughts on that.",
+                "I'd approach this by first understanding the requirements.",
+                "Great point! This ties into several important concepts.",
+                "Let me explain this in detail, step by step.",
+                "Here's a practical tip based on my experience.",
+            ],
+            claude: [
+                "I appreciate you asking about this. Let me provide a thoughtful analysis.",
+                "From my perspective, this is a nuanced topic with several dimensions.",
+                "That's an insightful question. Let me explore this with you.",
+                "Let me think carefully before responding with my best answer.",
+                "I see several angles to consider here. Let me outline them.",
+            ],
+            gemini: [
+                "Great question! Let me give you the most comprehensive answer.",
+                "Here's a thorough breakdown of what you're asking about.",
+                "I can help with that! Let me pull together the relevant information.",
+                "Excellent query. Here's what I've gathered on this topic.",
+            ]
+        };
+
+        function selectChatModel(model, btn) {
+            currentModel = model;
+            document.querySelectorAll('.chat-model-select button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            addChatMessage('bot', `🔄 Switched to ${btn.textContent.trim()}. How can I help?`);
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            addChatMessage('user', text);
+            input.value = '';
+
+            const thinkingDiv = document.createElement('div');
+            thinkingDiv.className = 'chat-msg bot';
+            thinkingDiv.id = 'thinkingMsg';
+            thinkingDiv.innerHTML = `<div class="thinking"><span></span><span></span><span></span></div>`;
+            document.getElementById('chatMessages').appendChild(thinkingDiv);
+            thinkingDiv.scrollIntoView({ behavior: 'smooth' });
+
+            const delay = 800 + Math.random() * 1200;
+            setTimeout(() => {
+                const el = document.getElementById('thinkingMsg');
+                if (el) el.remove();
+
+                const responses = CHAT_RESPONSES[currentModel] || CHAT_RESPONSES.gpt;
+                let reply = responses[Math.floor(Math.random() * responses.length)];
+
+                const lower = text.toLowerCase();
+                if (lower.includes('game') || lower.includes('play') || lower.includes('recommend')) {
+                    const pick = GAMES[Math.floor(Math.random() * GAMES.length)];
+                    reply = `🎮 I recommend **${pick.name}**! It's a fun ${pick.cat.toLowerCase()} game. Find it in the Games tab!`;
+                } else if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) {
+                    reply = `👋 Hey! Welcome to GameHub Pro with ${GAMES.length} unblocked games. Ask me anything!`;
+                } else if (lower.includes('help') || lower.includes('how')) {
+                    reply = `💡 **GameHub Pro Guide:**\n\n🎮 **Games** — Browse ${GAMES.length} unblocked games. Click any to play fullscreen.\n🟦 **Steam** — Links to popular Steam games.\n🌐 **Social** — YouTube, TikTok, Instagram, ChatGPT feeds.\n🤖 **AI Chat** — You're here!\n\nUse the sidebar to switch sections!`;
+                } else if (lower.includes('steam')) {
+                    reply = `🟦 Check the **Steam** tab for direct links to CS2, Dota 2, Elden Ring, and more!`;
+                } else if (lower.includes('tiktok') || lower.includes('youtube') || lower.includes('instagram')) {
+                    reply = `🌐 Open the **Social** tab for YouTube, TikTok, Instagram, and ChatGPT feeds!`;
+                } else if (lower.includes('count') || lower.includes('how many games')) {
+                    reply = `🎮 GameHub Pro has **${GAMES.length} unblocked games** across multiple categories!`;
+                }
+
+                addChatMessage('bot', reply);
+            }, delay);
+        }
+
+        function addChatMessage(role, text) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `chat-msg ${role}`;
+            div.textContent = text;
+            container.appendChild(div);
+            div.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== KEYBOARD SHORTCUTS =====
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('gameOverlay').classList.contains('open')) {
+                    closeGame();
+                }
+            }
+            if (e.key === '1') switchTab('games');
+            if (e.key === '2') switchTab('steam');
+            if (e.key === '3') switchTab('social');
+            if (e.key === '4') switchTab('chat');
+        });
+
+        // ===== INIT =====
+        renderCategories();
+        renderGames();
+        renderSteam();
+
+        console.log(`🎮 GameHub Pro loaded with ${GAMES.length} unblocked games!`);
+        console.log(`📂 Categories: ${getCategories().join(', ')}`);
+    </script>
+
+<script src="./script.js"></script></body></html>
